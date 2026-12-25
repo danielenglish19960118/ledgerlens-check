@@ -1,0 +1,13 @@
+name: Push LedgerLens to Replicate
+on:
+  workflow_dispatch:
+jobs:
+  cog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: replicate/setup-cog@v2
+        with:
+          token: ${{ secrets.REPLICATE_API_TOKEN }}
+      - run: cog push r8.im/turtleng/ledgerlens
+        working-directory: replicate
