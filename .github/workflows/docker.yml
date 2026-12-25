@@ -1,0 +1,19 @@
+name: Publish ledgerlens-check to Docker Hub
+on:
+  workflow_dispatch:
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: danielenglish1996
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker
+          push: true
+          tags: |
+            danielenglish1996/ledgerlens-check:latest
+            danielenglish1996/ledgerlens-check:1.0.0
