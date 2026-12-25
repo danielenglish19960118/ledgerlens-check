@@ -13,7 +13,7 @@ jobs:
           cog --version
       - name: Log in to Replicate
         env:
-          REPLICATE_CLI_TOKEN: ${{ secrets.REPLICATE_CLI_TOKEN }}
+          REPLICATE_CLI_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
         run: echo "$REPLICATE_CLI_TOKEN" | cog login --token-stdin
       - name: Push to Replicate
         working-directory: replicate
