@@ -6,8 +6,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: replicate/setup-cog@v2
-        with:
-          token: ${{ secrets.REPLICATE_API_TOKEN }}
-      - run: cog push r8.im/turtleng/ledgerlens
+      - name: Install Cog
+        run: |
+          sudo curl -o /usr/local/bin/cog -L "https://github.com/replicate/cog/releases/latest/download/cog_$(uname -s)_$(uname -m)"
+          sudo chmod +x /usr/local/bin/cog
+          cog --version
+      - name: Push to Replicate
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
         working-directory: replicate
+        run: cog push r8.im/turtleng/ledgerlens
